@@ -39,23 +39,13 @@ javac -encoding UTF-8 -cp commons-math3-3.6.1.jar -d out src/*.java
 
 No Windows, o separador do classpath é `;` em vez de `:` nos comandos seguintes.
 
-### 2. Criar as pastas de saída
-
-A aplicação grava os resultados nestas pastas, mas não as cria sozinha:
-
-```bash
-mkdir -p Output Eigenfaces ImagensReconstruídas Identificacao
-```
-
-### 3. Correr os testes unitários (opcional)
+### 2. Correr os testes unitários (opcional)
 
 ```bash
 java -cp out:commons-math3-3.6.1.jar TestesUnitarios
 ```
 
-> Na primeira execução, o teste da pasta vazia cria a pasta `testeUnitario` e falha. A partir da segunda, passa.
-
-### 4. Executar
+### 3. Executar
 
 **Modo interativo** (menu):
 
@@ -87,6 +77,8 @@ java -cp out:commons-math3-3.6.1.jar Main -f 4 -i 5 -d input resultado.txt
 ```
 
 ## Onde ficam os resultados
+
+As pastas são criadas automaticamente quando necessário.
 
 | Funcionalidade | Pasta |
 |---|---|

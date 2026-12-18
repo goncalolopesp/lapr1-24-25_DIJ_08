@@ -1259,6 +1259,7 @@ public class Main {
 
         // Escreve a imagem no ficheiro
         File outputFile = new File(outputFilePath);
+        if (outputFile.getParentFile() != null) Files.createDirectories(outputFile.getParentFile().toPath());
         ImageIO.write(image, "jpg", outputFile);
     }
 
@@ -1322,6 +1323,7 @@ public class Main {
         // Define o caminho de saída do ficheiro
         String nomeArquivo = diretorioFicheiro + "/" + nomeSemCsv + nomeReconstruido;
         File arquivoSaida = new File(nomeArquivo);
+        Files.createDirectories(Path.of(diretorioFicheiro));
 
         // Cria o arquivo de escrita caso o mesmo não exista
         if (!arquivoSaida.exists()) {
@@ -1469,10 +1471,10 @@ public class Main {
     // Verifica se uma pasta está vazia
     public static boolean isEmpty(String pasta) throws IOException {
         File dir = new File(pasta);
-        File[] ficheiros = dir.listFiles();
         if (!dir.exists()) {
             Files.createDirectories(Path.of(pasta));
         }
+        File[] ficheiros = dir.listFiles();
         if (ficheiros != null) {
             if (ficheiros.length == 0) {
                 return true;
